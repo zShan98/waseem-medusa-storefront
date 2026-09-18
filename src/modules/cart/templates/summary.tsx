@@ -26,9 +26,9 @@ const Summary = ({ cart }: SummaryProps) => {
   const step = getCheckoutStep(cart)
 
   return (
-    <div className="flex flex-col gap-y-4">
-      <Heading level="h2" className="text-[2rem] leading-[2.75rem]">
-        Summary
+    <div className="flex flex-col gap-y-5">
+      <Heading level="h2" className="text-2xl font-semibold tracking-[-0.04em] text-slate-900">
+        Order summary
       </Heading>
       <DiscountCode cart={cart} />
       <Divider />
@@ -37,7 +37,9 @@ const Summary = ({ cart }: SummaryProps) => {
         href={"/checkout?step=" + step}
         data-testid="checkout-button"
       >
-        <Button className="w-full h-10">Go to checkout</Button>
+        <Button className="mt-2 h-12 w-full rounded-full bg-slate-900 text-sm font-semibold text-white transition hover:bg-red-500">
+          Go to checkout
+        </Button>
       </LocalizedClientLink>
     </div>
   )

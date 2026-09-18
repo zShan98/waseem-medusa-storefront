@@ -18,7 +18,6 @@ export default async function RelatedProducts({
     return null
   }
 
-  // edit this function to define your related products logic
   const queryParams: HttpTypes.StoreProductListParams = {}
   if (region?.id) {
     queryParams.region_id = region.id
@@ -47,20 +46,22 @@ export default async function RelatedProducts({
   }
 
   return (
-    <div className="product-page-constraint">
-      <div className="flex flex-col items-center text-center mb-16">
-        <span className="text-base-regular text-gray-600 mb-6">
-          Related products
-        </span>
-        <p className="text-2xl-regular text-ui-fg-base max-w-lg">
-          You might also want to check out these products.
+    <div>
+      <div className="mb-8 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-red-500">
+          Recommended
         </p>
+        <h3 className="mt-3 text-3xl font-semibold tracking-[-0.05em] text-slate-900">
+          You may also like
+        </h3>
       </div>
 
-      <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8">
-        {products.map((product) => (
+      <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {products.slice(0, 4).map((product) => (
           <li key={product.id}>
-            <Product region={region} product={product} />
+            <div className="h-full overflow-hidden rounded-[28px] border border-slate-200 bg-white p-3 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+              <Product region={region} product={product} />
+            </div>
           </li>
         ))}
       </ul>

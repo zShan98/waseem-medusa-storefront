@@ -13,15 +13,18 @@ const ItemsTemplate = ({ cart }: ItemsTemplateProps) => {
   const items = cart?.items
   return (
     <div>
-      <div className="pb-3 flex items-center">
-        <Heading className="text-[2rem] leading-[2.75rem]">Cart</Heading>
+      <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-4">
+        <Heading className="text-xl font-semibold tracking-[-0.04em] text-slate-900 md:text-2xl">
+          Cart items
+        </Heading>
+        <span className="text-sm text-slate-500">{items?.length ?? 0} item{items?.length === 1 ? "" : "s"}</span>
       </div>
       <Table>
         <Table.Header className="border-t-0">
-          <Table.Row className="text-ui-fg-subtle txt-medium-plus">
+          <Table.Row className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
             <Table.HeaderCell className="!pl-0">Item</Table.HeaderCell>
             <Table.HeaderCell></Table.HeaderCell>
-            <Table.HeaderCell>Quantity</Table.HeaderCell>
+            <Table.HeaderCell>Qty</Table.HeaderCell>
             <Table.HeaderCell className="hidden small:table-cell">
               Price
             </Table.HeaderCell>

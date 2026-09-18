@@ -69,13 +69,15 @@ export default async function PaginatedProducts({
   return (
     <>
       <ul
-        className="grid grid-cols-2 w-full small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8"
+        className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3"
         data-testid="products-list"
       >
         {products.map((p) => {
           return (
             <li key={p.id}>
-              <ProductPreview product={p} region={region} />
+              <div className="h-full overflow-hidden rounded-[28px] border border-slate-200 bg-white p-3 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <ProductPreview product={p} region={region} />
+              </div>
             </li>
           )
         })}
