@@ -1,33 +1,21 @@
-const categories = [
-  { name: "Phone Cases", image: "https://images.unsplash.com/photo-1601784551446-20c9e07d7f5a?auto=format&fit=crop&w=900&q=80" },
-  { name: "Chargers", image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=80" },
-  { name: "Audio", image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=80" },
-  { name: "Accessories", image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80" },
-]
+import { categories as categoryItems } from "@modules/home/data"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export default function CategoryGrid() {
   return (
-    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-      {categories.map((category) => (
-        <div
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      {categoryItems.map((category) => (
+        <LocalizedClientLink
+          href={`/categories/${category.name.toLowerCase().replaceAll(" ", "-")}`}
           key={category.name}
-          className="group relative overflow-hidden rounded-[28px] bg-white shadow-sm ring-1 ring-slate-200"
+          className="group min-w-0 text-center"
         >
-          <img
-            src={category.image}
-            alt={category.name}
-            className="h-[340px] w-full object-cover transition duration-500 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/10 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-200">
-              New arrivals
-            </p>
-            <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-white">
-              {category.name}
-            </h3>
+          <div className="flex aspect-square items-center justify-center overflow-hidden rounded-[4px] bg-[#f5f5f6] p-3">
+            <img src={category.image} alt="" loading="lazy" className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105" />
           </div>
-        </div>
+          <h3 className="mt-2 truncate text-[11px] font-semibold text-slate-900">{category.name}</h3>
+          <p className="text-[10px] text-slate-500">{category.count}</p>
+        </LocalizedClientLink>
       ))}
     </div>
   )

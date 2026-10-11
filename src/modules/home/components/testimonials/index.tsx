@@ -1,29 +1,20 @@
-const testimonials = [
-  {
-    name: "Ava M.",
-    text: "The sound quality is crystal clear and the charging accessories are incredibly reliable. Definitely worth it.",
-  },
-  {
-    name: "Noah T.",
-    text: "Fast delivery, premium design, and the protection case feels even better than the price suggests.",
-  },
-  {
-    name: "Sophia L.",
-    text: "I bought a charger and headset together and the quality exceeded my expectations. I would order again.",
-  },
-]
+import { testimonials } from "@modules/home/data"
 
 export default function Testimonials() {
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <div className="grid gap-5 md:grid-cols-2">
       {testimonials.map((item) => (
-        <div key={item.name} className="rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm">
-          <div className="mb-4 text-xl text-yellow-500">★★★★★</div>
-          <p className="text-base leading-7 text-slate-600">“{item.text}”</p>
-          <div className="mt-6 border-t border-slate-200 pt-4 text-sm font-semibold text-slate-900">
-            {item.name}
+        <article key={item.name} className="flex min-w-0 items-start gap-3">
+          <img src={item.image} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded-full object-cover" />
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 text-[10px]">
+              <h3 className="font-semibold text-slate-900">{item.name}</h3>
+              <span className="text-slate-400">— {item.date}</span>
+            </div>
+            <p aria-label="Rated 5 out of 5" className="mt-1 text-[10px] leading-none text-[#f25454]">★★★★★</p>
+            <p className="mt-2 text-[11px] leading-5 text-slate-600">{item.text}</p>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   )
